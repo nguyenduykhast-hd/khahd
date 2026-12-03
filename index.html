@@ -1,0 +1,1526 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Văn học không chán — Học tập môn Ngữ văn</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap"
+    rel="stylesheet" 
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'],
+            serif: ['"Fraunces"', 'Georgia', 'serif'],
+          },
+          colors: {
+            cream: '#FFFDF9',
+            blush: '#FFE8F0',
+            berry: '#D6416A',
+            berryDark: '#A3284A',
+            mint: '#E3F5EC',
+            leaf: '#1C734E',
+            butter: '#FFF2C6',
+            ochre: '#8F5300',
+            lavender: '#ECEAFF',
+            plum: '#4338CA',
+            ink: '#1E1B2E',
+            sub: '#5A546E',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FFFDF9;
+      color: #1E1B2E;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(255, 214, 228, 0.55) 0%, transparent 32%),
+        radial-gradient(circle at 90% 14%, rgba(214, 245, 229, 0.55) 0%, transparent 34%),
+        radial-gradient(circle at 80% 88%, rgba(236, 234, 255, 0.6) 0%, transparent 36%);
+      background-attachment: fixed;
+    }
+    .nav-tab[aria-selected="true"] {
+      background-color: #D6416A;
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px -6px rgba(214, 65, 106, 0.55);
+    }
+    .scroll-box::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .scroll-box::-webkit-scrollbar-thumb {
+      background: rgba(90, 84, 110, 0.25);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased flex flex-col">
+  <!-- Thông báo nổi (thay thế hoàn toàn alert/confirm) -->
+  <div
+    id="noticeBanner"
+    class="fixed bottom-4 right-4 z-50 hidden max-w-sm bg-ink text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-2xl shadow-lg"
+    role="status"
+    aria-live="polite"
+  ></div>
+
+  <!-- Thanh đầu trang: tên web, cấp học (ưu tiên Cấp 3), đổi tên & lượt truy cập lưu theo máy/tài khoản -->
+  <header class="sticky top-0 z-30 bg-cream/95 backdrop-blur border-b border-rose-100">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-berry text-white flex items-center justify-center font-serif font-bold text-lg shadow-sm shrink-0">
+          V
+        </div>
+        <div>
+          <span class="font-serif font-bold text-lg sm:text-xl text-ink block">Văn học không chán</span>
+          <p class="text-xs text-sub">Góc học tập Ngữ văn thân thiện cho học sinh và giáo viên</p>
+          <p class="text-[11px] text-sub/90 mt-0.5">
+            Đây là sản phẩm của Nguyễn Duy Kha lớp 12A12 - Khoa học kĩ thuật 2026-2027
+          </p>
+        </div>
+      </div>
+
+      <!-- Chọn cấp học (Cấp 3 ưu tiên mặc định), lượt truy cập & tên hiển thị -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <label for="gradeLevelSelect" class="sr-only">Chọn cấp học Ngữ văn</label>
+        <select
+          id="gradeLevelSelect"
+          class="px-3 py-1.5 rounded-2xl bg-butter/80 border border-amber-200 text-xs sm:text-sm font-bold text-ochre cursor-pointer focus:outline-none focus:ring-2 focus:ring-berry/30"
+        >
+          <option value="cap3" selected>Cấp 3 (THPT · Ưu tiên)</option>
+          <option value="cap2">Cấp 2 (THCS)</option>
+          <option value="cap1">Cấp 1 (Tiểu học)</option>
+        </select>
+
+        <div class="px-3 py-1.5 rounded-2xl bg-mint/90 border border-emerald-200 text-xs font-semibold text-leaf">
+          Lượt truy cập: <span id="visitCounterText" class="font-bold">1</span>
+        </div>
+
+        <button
+          type="button"
+          id="openAccountBoxBtn"
+          class="px-3.5 py-1.5 rounded-2xl bg-white hover:bg-rose-50 border border-rose-200 text-xs sm:text-sm font-semibold text-ink transition cursor-pointer flex items-center gap-2"
+        >
+          <span id="currentUserNameText" class="max-w-[140px] truncate">Bạn đọc Ngữ văn</span>
+          <span class="text-berry font-bold text-xs">Đổi tên</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Thanh điều hướng 5 chức năng chính -->
+    <nav class="bg-white/85 border-t border-rose-100/80" aria-label="Chức năng học tập Ngữ văn">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2 flex items-center gap-2 overflow-x-auto scroll-box">
+        <button type="button" role="tab" aria-selected="true" data-tab="guide" class="nav-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-sub hover:text-ink transition cursor-pointer">
+          1. Làm bài &amp; Bài mẫu
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-tab="ai" class="nav-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-sub hover:text-ink transition cursor-pointer">
+          2. Hướng dẫn &amp; AI Ngữ văn
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-tab="quiz" class="nav-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-sub hover:text-ink transition cursor-pointer">
+          3. Tạo bài kiểm tra &amp; Đếm giờ
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-tab="library" class="nav-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-sub hover:text-ink transition cursor-pointer">
+          4. Kho tài liệu &amp; Ghi nguồn
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-tab="community" class="nav-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-sub hover:text-ink transition cursor-pointer">
+          5. Góc trao đổi
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Khung chào mở đầu dễ thương với ảnh thật -->
+  <section class="max-w-6xl mx-auto w-full px-4 sm:px-6 pt-6">
+    <div class="rounded-3xl bg-white border border-rose-100 shadow-sm p-5 sm:p-7 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+      <div class="md:col-span-7 space-y-3">
+        <span id="activeGradeBadge" class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-blush text-berryDark">
+          Đang xem: Cấp 3 (THPT · Ưu tiên)
+        </span>
+        <h1 class="font-serif text-2xl sm:text-3xl font-bold text-ink leading-snug">
+          Học Ngữ văn rõ ý, bớt áp lực cùng <span class="text-berry">Văn học không chán</span>
+        </h1>
+        <p class="text-sm text-sub leading-relaxed">
+          Không gian thực hành riêng cho môn Ngữ văn: hướng dẫn làm bài nghị luận xã hội, nghị luận văn học và viết theo từng cấp học, bài mẫu kèm nguồn tham khảo, trợ lý AI chỉ giải đáp Ngữ văn, tạo đề kiểm tra có đếm giờ và kho tài liệu ghi nguồn rõ ràng.
+        </p>
+        <div class="pt-1 flex flex-wrap gap-2 text-xs font-semibold">
+          <span class="px-3 py-1 rounded-xl bg-lavender text-plum">Tự lưu tên &amp; lượt truy cập trên máy</span>
+          <span class="px-3 py-1 rounded-xl bg-mint text-leaf">Chuẩn cho học sinh &amp; giáo viên</span>
+        </div>
+      </div>
+      <div class="md:col-span-5">
+        <div class="rounded-2xl overflow-hidden border border-rose-100 bg-blush/40">
+          <img
+            src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=800&q=80"
+            alt="Những cuốn sách và góc đọc ấm áp cho môn Ngữ văn"
+            class="w-full h-48 sm:h-56 object-cover"
+            onerror="this.onerror=null;this.src='https://placehold.co/800x500/FFE8F0/A3284A?text=Van+Hoc+Khong+Chan';"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Nội dung chính -->
+  <main class="max-w-6xl mx-auto w-full px-4 sm:px-6 py-6 flex-1 space-y-6">
+    <!-- 1. HƯỚNG DẪN LÀM BÀI, BÀI MẪU & TƯ LIỆU -->
+    <section id="tab-guide" class="tab-section space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="font-serif text-xl sm:text-2xl font-bold text-ink">Cách làm bài Ngữ văn, tư liệu &amp; bài mẫu</h2>
+          <p id="guideSubtitle" class="text-xs sm:text-sm text-sub">
+            Dàn ý, bài văn mẫu và tư liệu gợi ý phù hợp cấp học hiện tại.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2" id="guideFilterBar">
+          <button type="button" data-gfilter="all" class="gfilter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-ink text-white cursor-pointer">Tất cả</button>
+          <button type="button" data-gfilter="nlxh" class="gfilter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-sub border border-rose-100 cursor-pointer">Nghị luận xã hội</button>
+          <button type="button" data-gfilter="nlvh" class="gfilter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-sub border border-rose-100 cursor-pointer">Nghị luận văn học</button>
+          <button type="button" data-gfilter="cap" class="gfilter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-sub border border-rose-100 cursor-pointer">Theo cấp học</button>
+        </div>
+      </div>
+
+      <div id="guidesList" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+
+      <!-- Tư liệu trích dẫn -->
+      <div class="rounded-3xl bg-white border border-rose-100 p-5 sm:p-6 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-serif text-lg sm:text-xl font-bold text-ink">Tư liệu trích dẫn &amp; gợi ý diễn đạt</h3>
+          <span class="text-xs text-sub">Dùng làm dẫn chứng hoặc mở rộng ý khi viết văn</span>
+        </div>
+        <div id="quotesList" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- 2. HƯỚNG DẪN TRAO ĐỔI AI (GEMINI) CHỈ CHO MÔN NGỮ VĂN -->
+    <section id="tab-ai" class="tab-section hidden space-y-5">
+      <div class="rounded-3xl bg-white border border-rose-100 p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 space-y-4">
+          <div class="rounded-2xl overflow-hidden border border-rose-100">
+            <img
+              src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=700&q=80"
+              alt="Viết sổ tay và lên ý tưởng bài văn Ngữ văn"
+              class="w-full h-36 object-cover"
+              onerror="this.onerror=null;this.src='https://placehold.co/700x360/ECEAFF/4338CA?text=Tro+Ly+AI+Ngu+Van';"
+            />
+          </div>
+          <h2 class="font-serif text-xl font-bold text-ink">Hướng dẫn trao đổi AI (Gemini) cho môn Ngữ văn</h2>
+          <ul class="space-y-2 text-xs sm:text-sm text-sub list-disc list-inside">
+            <li><strong class="text-ink">Nêu rõ dạng bài &amp; cấp học:</strong> Ví dụ: Dàn ý nghị luận xã hội cấp 3, phân tích hình ảnh thơ, kể chuyện hoặc đọc hiểu.</li>
+            <li><strong class="text-ink">Hỏi phương pháp, tự viết bài:</strong> Nhờ AI gợi ý luận điểm, giải nghĩa từ ngữ hoặc kiểm tra mạch lập luận của bạn.</li>
+            <li><strong class="text-ink">Chỉ nhận câu hỏi Ngữ văn:</strong> Trợ lý AI chỉ hỗ trợ môn Ngữ văn (cấp 1, cấp 2, cấp 3); các chủ đề ngoài môn văn sẽ được chuyển hướng lịch sự về Ngữ văn.</li>
+          </ul>
+          <div class="space-y-2 pt-1">
+            <p class="text-xs font-bold text-ink">Gợi ý câu hỏi mẫu:</p>
+            <div id="aiSamplePrompts" class="space-y-1.5"></div>
+          </div>
+        </div>
+
+        <!-- Khung trò chuyện AI chuyên biệt Ngữ văn -->
+        <div class="lg:col-span-7 rounded-2xl border border-rose-100 bg-cream/60 flex flex-col overflow-hidden min-h-[430px]">
+          <div class="px-4 py-3 bg-blush/70 border-b border-rose-100 flex items-center justify-between gap-2">
+            <div>
+              <p class="text-sm font-bold text-ink">Trợ lý AI Ngữ văn (Phong cách Gemini)</p>
+              <p class="text-[11px] text-berryDark font-semibold">Giới hạn chuyên môn: Chỉ trao đổi môn Ngữ văn</p>
+            </div>
+            <button
+              type="button"
+              id="resetAiBtn"
+              class="px-3 py-1 rounded-xl bg-white hover:bg-rose-50 text-xs font-bold text-ink border border-rose-200 cursor-pointer"
+            >
+              Làm mới
+            </button>
+          </div>
+
+          <div id="aiChatBox" class="flex-1 p-4 space-y-3 overflow-y-auto max-h-[320px] scroll-box"></div>
+
+          <form id="aiForm" class="p-3 bg-white border-t border-rose-100 flex gap-2">
+            <input
+              type="text"
+              id="aiInput"
+              placeholder="Hỏi về nghị luận xã hội, nghị luận văn học, đọc hiểu, tiếng Việt..."
+              class="flex-1 px-3.5 py-2 rounded-xl border border-rose-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-berry/30"
+              required
+            />
+            <button
+              type="submit"
+              class="px-4 py-2 rounded-xl bg-berry hover:bg-berryDark text-white text-xs sm:text-sm font-bold transition cursor-pointer shrink-0"
+            >
+              Gửi
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. TỰ TẠO BÀI KIỂM TRA TỪ TÀI LIỆU & TÍNH THỜI GIAN -->
+    <section id="tab-quiz" class="tab-section hidden space-y-5">
+      <div>
+        <h2 class="font-serif text-xl sm:text-2xl font-bold text-ink">Tự tạo bài kiểm tra từ tài liệu Ngữ văn &amp; tính thời gian</h2>
+        <p class="text-xs sm:text-sm text-sub">
+          Nhập hoặc dán tài liệu Ngữ văn, chọn số câu hỏi, kiểu câu hỏi và thời gian làm bài (phút) để luyện tập có đồng hồ đếm ngược.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-5 rounded-3xl bg-white border border-rose-100 p-5 space-y-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <label for="quizSourceText" class="text-xs font-bold text-ink">Tài liệu Ngữ văn đầu vào:</label>
+            <button type="button" id="loadSampleTextBtn" class="text-xs font-bold text-berry hover:underline cursor-pointer">
+              Dùng ngữ liệu mẫu
+            </button>
+          </div>
+          <textarea
+            id="quizSourceText"
+            rows="6"
+            placeholder="Dán đoạn văn, đoạn thơ, bài nghị luận hoặc ghi chú Ngữ văn của bạn vào đây..."
+            class="w-full p-3 rounded-2xl border border-rose-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-berry/30"
+          ></textarea>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="quizQuestionCount" class="block text-xs font-bold text-sub mb-1">Số câu hỏi</label>
+              <select id="quizQuestionCount" class="w-full px-3 py-2 rounded-xl border border-rose-200 text-xs sm:text-sm bg-white">
+                <option value="3">3 câu</option>
+                <option value="4" selected>4 câu</option>
+                <option value="5">5 câu</option>
+              </select>
+            </div>
+            <div>
+              <label for="quizFormat" class="block text-xs font-bold text-sub mb-1">Kiểu câu hỏi</label>
+              <select id="quizFormat" class="w-full px-3 py-2 rounded-xl border border-rose-200 text-xs sm:text-sm bg-white">
+                <option value="mix" selected>Trắc nghiệm + Tự luận</option>
+                <option value="mcq">Trắc nghiệm đọc hiểu</option>
+                <option value="essay">Tự luận &amp; cảm thụ</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="quizCustomMinutes" class="block text-xs font-bold text-sub mb-1">
+              Thời gian làm bài (phút — theo yêu cầu của bạn):
+            </label>
+            <div class="flex items-center gap-2">
+              <input
+                type="number"
+                id="quizCustomMinutes"
+                min="1"
+                max="120"
+                value="5"
+                class="w-28 px-3 py-2 rounded-xl border border-rose-200 text-sm font-bold bg-white"
+              />
+              <span class="text-xs text-sub">phút (tự nộp khi hết giờ)</span>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            id="createQuizBtn"
+            class="w-full py-2.5 px-4 rounded-2xl bg-berry hover:bg-berryDark text-white text-sm font-bold transition cursor-pointer"
+          >
+            Tạo đề kiểm tra &amp; Bắt đầu tính giờ
+          </button>
+        </div>
+
+        <div class="lg:col-span-7 rounded-3xl bg-white border border-rose-100 p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-rose-100">
+            <div>
+              <p class="text-sm font-bold text-ink">Khu vực làm bài kiểm tra</p>
+              <p id="quizMetaInfo" class="text-xs text-sub">Chưa có đề kiểm tra nào được tạo.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="px-3.5 py-1.5 rounded-2xl bg-butter border border-amber-200 text-xs font-bold text-ochre">
+                Thời gian còn lại: <span id="quizClockText" class="text-ink text-sm">05:00</span>
+              </div>
+              <button
+                type="button"
+                id="pauseQuizBtn"
+                class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-berryDark text-xs font-bold border border-rose-200 cursor-pointer"
+              >
+                Tạm dừng
+              </button>
+            </div>
+          </div>
+
+          <div id="quizArea" class="space-y-3">
+            <div class="rounded-2xl bg-cream border border-dashed border-rose-200 p-7 text-center text-xs sm:text-sm text-sub">
+              Nhập tài liệu Ngữ văn bên trái và nhấn <strong>"Tạo đề kiểm tra &amp; Bắt đầu tính giờ"</strong> để bắt đầu làm bài.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. KHO TÀI LIỆU & LIÊN KẾT CHƯƠNG TRÌNH CÓ GHI NGUỒN -->
+    <section id="tab-library" class="tab-section hidden space-y-5">
+      <div>
+        <h2 class="font-serif text-xl sm:text-2xl font-bold text-ink">Kho tài liệu Ngữ văn &amp; Liên kết chương trình (Ghi nguồn)</h2>
+        <p class="text-xs sm:text-sm text-sub">
+          Tìm kiếm và lọc tài liệu Ngữ văn theo cấp học (ưu tiên Cấp 3) với đầy đủ ghi nguồn tham khảo.
+        </p>
+      </div>
+
+      <div class="rounded-3xl bg-white border border-rose-100 p-4 grid grid-cols-1 sm:grid-cols-12 gap-3">
+        <div class="sm:col-span-6">
+          <input
+            type="search"
+            id="libSearchInput"
+            placeholder="Tìm theo tên tài liệu, nghị luận, đọc hiểu, tác phẩm, nguồn..."
+            class="w-full px-3.5 py-2 rounded-xl border border-rose-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-berry/30"
+          />
+        </div>
+        <div class="sm:col-span-3">
+          <select id="libGradeSelect" class="w-full px-3 py-2 rounded-xl border border-rose-200 text-xs sm:text-sm bg-white">
+            <option value="all">Tất cả cấp học</option>
+            <option value="cap3">Cấp 3 (THPT)</option>
+            <option value="cap2">Cấp 2 (THCS)</option>
+            <option value="cap1">Cấp 1 (Tiểu học)</option>
+          </select>
+        </div>
+        <div class="sm:col-span-3">
+          <select id="libCategorySelect" class="w-full px-3 py-2 rounded-xl border border-rose-200 text-xs sm:text-sm bg-white">
+            <option value="all">Tất cả chủ đề</option>
+            <option value="nlxh">Nghị luận xã hội</option>
+            <option value="nlvh">Nghị luận văn học</option>
+            <option value="chuong-trinh">Tài liệu chương trình</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="libCardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+      <!-- Bảng liên kết tài liệu chương trình học & ghi nguồn -->
+      <div class="rounded-3xl bg-white border border-rose-100 p-5 space-y-3">
+        <h3 class="font-serif text-lg font-bold text-ink">Liên kết tài liệu trong chương trình học &amp; Ghi nguồn</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-rose-100 bg-rose-50/60 text-sub">
+                <th class="py-2.5 px-3 font-bold">Tài liệu Ngữ văn</th>
+                <th class="py-2.5 px-3 font-bold">Cấp học</th>
+                <th class="py-2.5 px-3 font-bold">Nội dung trọng tâm</th>
+                <th class="py-2.5 px-3 font-bold">Ghi nguồn</th>
+              </tr>
+            </thead>
+            <tbody id="curriculumTableBody" class="divide-y divide-rose-50"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. GÓC TRAO ĐỔI VỚI MỌI NGƯỜI (GIÁO VIÊN & HỌC SINH) -->
+    <section id="tab-community" class="tab-section hidden space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="font-serif text-xl sm:text-2xl font-bold text-ink">Góc trao đổi giữa học sinh, giáo viên &amp; mọi người</h2>
+          <p class="text-xs sm:text-sm text-sub">
+            Cùng đặt câu hỏi, góp ý cách làm bài và phản hồi bình luận về môn Ngữ văn.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <select id="commRoleFilter" class="px-3 py-2 rounded-xl border border-rose-200 text-xs sm:text-sm bg-white font-semibold">
+            <option value="all">Mọi vai trò</option>
+            <option value="Giáo viên">Giáo viên</option>
+            <option value="Học sinh">Học sinh</option>
+          </select>
+          <select id="commTopicFilter" class="px-3 py-2 rounded-xl border border-rose-200 text-xs sm:text-sm bg-white font-semibold">
+            <option value="all">Mọi chủ đề</option>
+            <option value="Nghị luận xã hội">Nghị luận xã hội</option>
+            <option value="Nghị luận văn học">Nghị luận văn học</option>
+            <option value="Đọc hiểu & Viết">Đọc hiểu &amp; Viết</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <form id="commPostForm" class="lg:col-span-4 rounded-3xl bg-white border border-rose-100 p-5 space-y-3 h-fit">
+          <h3 class="font-bold text-sm sm:text-base text-ink">Đăng bài trao đổi mới</h3>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label for="commRoleSelect" class="block text-xs font-bold text-sub mb-1">Vai trò</label>
+              <select id="commRoleSelect" class="w-full px-3 py-2 rounded-xl border border-rose-200 text-xs sm:text-sm bg-white">
+                <option value="Học sinh">Học sinh</option>
+                <option value="Giáo viên">Giáo viên</option>
+              </select>
+            </div>
+            <div>
+              <label for="commTopicSelect" class="block text-xs font-bold text-sub mb-1">Chủ đề</label>
+              <select id="commTopicSelect" class="w-full px-3 py-2 rounded-xl border border-rose-200 text-xs sm:text-sm bg-white">
+                <option value="Nghị luận xã hội">Nghị luận xã hội</option>
+                <option value="Nghị luận văn học">Nghị luận văn học</option>
+                <option value="Đọc hiểu & Viết">Đọc hiểu &amp; Viết</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label for="commTitleInput" class="block text-xs font-bold text-sub mb-1">Tiêu đề trao đổi</label>
+            <input
+              type="text"
+              id="commTitleInput"
+              placeholder="Ví dụ: Cách mở bài nghị luận xã hội gọn mà có chiều sâu..."
+              class="w-full px-3 py-2 rounded-xl border border-rose-200 text-xs sm:text-sm"
+              required
+            />
+          </div>
+          <div>
+            <label for="commBodyInput" class="block text-xs font-bold text-sub mb-1">Nội dung trao đổi</label>
+            <textarea
+              id="commBodyInput"
+              rows="4"
+              placeholder="Chia sẻ câu hỏi, kinh nghiệm làm bài hoặc nhận xét của bạn..."
+              class="w-full px-3 py-2 rounded-xl border border-rose-200 text-xs sm:text-sm"
+              required
+            ></textarea>
+          </div>
+          <button
+            type="submit"
+            class="w-full py-2.5 px-4 rounded-2xl bg-berry hover:bg-berryDark text-white text-xs sm:text-sm font-bold transition cursor-pointer"
+          >
+            Gửi bài trao đổi
+          </button>
+        </form>
+
+        <div id="commFeedList" class="lg:col-span-8 space-y-4"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Hộp thoại đổi tên hiển thị lưu theo máy/tài khoản -->
+  <div id="accountModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/45 p-4" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-3xl border border-rose-100 max-w-sm w-full p-5 space-y-4 shadow-xl">
+      <div class="flex items-center justify-between">
+        <h3 class="font-serif text-lg font-bold text-ink">Đổi tên hiển thị trên máy</h3>
+        <button type="button" id="closeAccountModalBtn" class="w-8 h-8 rounded-full bg-rose-50 text-berryDark font-bold cursor-pointer">✕</button>
+      </div>
+      <p class="text-xs text-sub">
+        Tên và lượt truy cập được lưu tự động cho máy/tài khoản này (lượt truy cập hiện tại: <strong id="modalVisitCount">1</strong>).
+      </p>
+      <form id="accountNameForm" class="space-y-3">
+        <div>
+          <label for="accountNameInput" class="block text-xs font-bold text-sub mb-1">Tên mới của bạn</label>
+          <input
+            type="text"
+            id="accountNameInput"
+            maxlength="35"
+            class="w-full px-3.5 py-2 rounded-xl border border-rose-200 text-sm font-semibold"
+            required
+          />
+        </div>
+        <button
+          type="submit"
+          class="w-full py-2.5 rounded-2xl bg-berry hover:bg-berryDark text-white text-sm font-bold transition cursor-pointer"
+        >
+          Lưu tên trên máy này
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Chân trang -->
+  <footer class="border-t border-rose-100 bg-white/90 mt-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-sub">
+      <p><strong class="text-ink">Văn học không chán</strong> — Đây là sản phẩm của Nguyễn Duy Kha lớp 12A12 - Khoa học kĩ thuật 2026-2027</p>
+      <p>Mọi tư liệu và bài mẫu đều kèm nguồn tham khảo.</p>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // DỮ LIỆU CHUYÊN BIỆT MÔN NGỮ VĂN (CẤP 1, CẤP 2, CẤP 3 - ƯU TIÊN CẤP 3)
+    // =========================================================================
+    const GRADE_META = {
+      cap3: {
+        label: 'Cấp 3 (THPT · Ưu tiên)',
+        short: 'Cấp 3 (THPT)',
+        tip: 'Trọng tâm nghị luận xã hội có chiều sâu lập luận, nghị luận văn học phân tích nghệ thuật gắn với tư tưởng và đọc hiểu văn bản nâng cao.'
+      },
+      cap2: {
+        label: 'Cấp 2 (THCS)',
+        short: 'Cấp 2 (THCS)',
+        tip: 'Trọng tâm đọc hiểu các thể loại thơ, truyện, văn bản thông tin; thực hành tiếng Việt và viết bài văn nghị luận xã hội, nghị luận văn học cơ bản.'
+      },
+      cap1: {
+        label: 'Cấp 1 (Tiểu học)',
+        short: 'Cấp 1 (Tiểu học)',
+        tip: 'Trọng tâm đọc hiểu đoạn văn/bài thơ ngắn, mở rộng vốn từ, đặt câu đúng ngữ pháp và viết đoạn văn kể chuyện, tả cảnh hoặc nêu tình cảm.'
+      }
+    };
+
+    const ESSAY_GUIDES = [
+      {
+        id: 'guide-nlxh-cap3',
+        type: 'nlxh',
+        grade: 'cap3',
+        badge: 'Nghị luận xã hội · Cấp 3',
+        title: 'Lập luận sắc sảo và dẫn chứng thuyết phục trong bài Nghị luận xã hội',
+        outline: [
+          'Mở bài: Nêu vấn đề nghị luận rõ ràng, dẫn dắt tự nhiên.',
+          'Giải thích: Làm rõ bản chất vấn đề hoặc từ khóa trọng tâm.',
+          'Bàn luận đa chiều: Phân tích nguyên nhân, biểu hiện, tác động, mở rộng/phản đề hợp lý.',
+          'Liên hệ & Hành động: Rút ra bài học nhận thức và hành động thiết thực của người trẻ.'
+        ],
+        sampleTitle: 'Bài mẫu tham khảo: Sống có trách nhiệm với lựa chọn của chính mình',
+        sampleBody:
+          'Mỗi lựa chọn hôm nay đều góp phần định hình con đường ngày mai. Sống có trách nhiệm không phải là gồng gánh mọi thứ một cách nặng nề, mà là dám suy nghĩ thấu đáo, dám nhận phần việc của mình và sẵn sàng học hỏi sau mỗi vấp ngã. Khi biết chịu trách nhiệm với lời nói và hành động, người trẻ sẽ trưởng thành vững vàng và đáng tin cậy hơn trong tập thể.',
+        source: 'Nguồn tham khảo: Tài liệu hướng dẫn viết bài Nghị luận xã hội — Chương trình Ngữ văn phổ thông'
+      },
+      {
+        id: 'guide-nlvh-cap3',
+        type: 'nlvh',
+        grade: 'cap3',
+        badge: 'Nghị luận văn học · Cấp 3',
+        title: 'Phân tích tác phẩm văn học: kết nối hình thức nghệ thuật với giá trị tư tưởng',
+        outline: [
+          'Mở bài: Giới thiệu tác giả, tác phẩm/đoạn trích và vấn đề nghị luận.',
+          'Khái quát: Xác định vị trí đoạn trích, mạch cảm xúc hoặc hình tượng trung tâm.',
+          'Phân tích trọng tâm: Triển khai các luận điểm; mỗi luận điểm bám chi tiết nghệ thuật và phân tích ý nghĩa nội dung.',
+          'Đánh giá & Kết bài: Khái quát nét đặc sắc nghệ thuật, tư tưởng nhân văn và giá trị tác phẩm.'
+        ],
+        sampleTitle: 'Bài mẫu tham khảo: Chiều sâu cảm xúc qua ngôn ngữ và hình ảnh văn học',
+        sampleBody:
+          'Giá trị của một đoạn văn hay đoạn thơ không chỉ nằm ở cốt truyện hay sự kiện, mà còn ở cách tác giả lựa chọn từ ngữ, nhịp điệu và hình ảnh giàu sức gợi. Mỗi chi tiết nghệ thuật đều mang trong mình một lớp nghĩa: khi soi chiếu vào mạch cảm xúc chung, người đọc sẽ thấy rõ tâm huyết cũng như cái nhìn nhân ái của người cầm bút.',
+        source: 'Nguồn tham khảo: SGK Ngữ văn — Chuyên đề Đọc hiểu & Viết văn bản nghị luận văn học'
+      },
+      {
+        id: 'guide-cap2',
+        type: 'cap',
+        grade: 'cap2',
+        badge: 'Hướng dẫn Cấp 2 (THCS)',
+        title: 'Cách trình bày bài văn ngắn gọn, đủ ý ở bậc THCS',
+        outline: [
+          'Đọc kỹ đề bài để gạch chân từ khóa và yêu cầu chính.',
+          'Lập dàn ý 3 phần: Mở bài (1 đoạn), Thân bài (2–3 đoạn theo từng ý), Kết bài (1 đoạn).',
+          'Kiểm tra câu văn đủ chủ ngữ – vị ngữ, dùng từ đúng nghĩa và giữ sạch lỗi chính tả.'
+        ],
+        sampleTitle: 'Đoạn văn mẫu tham khảo: Thói quen đọc sách mỗi ngày',
+        sampleBody:
+          'Dành khoảng hai mươi phút mỗi ngày để đọc sách giúp chúng ta mở rộng hiểu biết và nuôi dưỡng tâm hồn. Qua từng trang sách, em được làm quen với nhiều vùng đất, con người và cách suy nghĩ mới mẻ. Duy trì thói quen đọc sách đều đặn sẽ giúp việc học Ngữ văn trở nên nhẹ nhàng và thú vị hơn.',
+        source: 'Nguồn tham khảo: Tài liệu thực hành đọc – viết Ngữ văn THCS'
+      },
+      {
+        id: 'guide-cap1',
+        type: 'cap',
+        grade: 'cap1',
+        badge: 'Hướng dẫn Cấp 1 (Tiểu học)',
+        title: 'Viết đoạn văn ngắn kể chuyện hoặc nêu tình cảm cho học sinh Tiểu học',
+        outline: [
+          'Câu mở đoạn: Giới thiệu sự việc, đồ vật hoặc người thân yêu quý.',
+          'Các câu tiếp theo: Kể hoặc tả 2–3 chi tiết nổi bật theo trình tự rõ ràng.',
+          'Câu kết đoạn: Nêu tình cảm hoặc niềm vui của em.'
+        ],
+        sampleTitle: 'Đoạn văn mẫu tham khảo: Góc học tập của em',
+        sampleBody:
+          'Góc học tập của em đặt ngay cạnh cửa sổ nhỏ nên lúc nào cũng sáng sủa. Trên bàn có giá sách gọn gàng, hộp bút xinh xắn và cuốn vở Ngữ văn em giữ gìn cẩn thận. Mỗi buổi tối ngồi vào bàn học, em thấy rất vui và chăm chỉ hơn.',
+        source: 'Nguồn tham khảo: Tài liệu Tiếng Việt Tiểu học — Chương trình giáo dục phổ thông'
+      }
+    ];
+
+    const QUOTES_ITEMS = [
+      {
+        text: '“Văn học là nhân học.”',
+        note: 'Phù hợp khi phân tích giá trị hướng con người và lòng nhân ái trong tác phẩm.',
+        source: 'Nguồn tham khảo: Lý luận văn học (M. Gorky)'
+      },
+      {
+        text: '“Đọc sách là cách tốt nhất để trò chuyện với những trí tuệ ưu tú.”',
+        note: 'Gợi ý cho bài viết về tinh thần tự học và văn hóa đọc.',
+        source: 'Nguồn tham khảo: Tư liệu trích dẫn Ngữ văn tham khảo'
+      },
+      {
+        text: '“Viết văn là cách ta sắp xếp lại suy nghĩ và lắng nghe chính mình.”',
+        note: 'Dùng khi bàn về lợi ích của việc viết và rèn tư duy ngôn ngữ.',
+        source: 'Nguồn tham khảo: Sổ tay thực hành Ngữ văn'
+      }
+    ];
+
+    const LIBRARY_DOCS = [
+      {
+        id: 'doc-1',
+        grade: 'cap3',
+        gradeLabel: 'Cấp 3 (THPT)',
+        topic: 'nlxh',
+        topicLabel: 'Nghị luận xã hội',
+        title: 'Cẩm nang lập dàn ý & lập luận Nghị luận xã hội THPT',
+        desc: 'Hướng dẫn triển khai luận điểm, xử lý vấn đề xã hội hiện đại và chọn dẫn chứng chính xác.',
+        source: 'Ghi nguồn: Tài liệu ôn luyện Ngữ văn THPT — Bộ Giáo dục và Đào tạo / Học liệu phổ thông'
+      },
+      {
+        id: 'doc-2',
+        grade: 'cap3',
+        gradeLabel: 'Cấp 3 (THPT)',
+        topic: 'nlvh',
+        topicLabel: 'Nghị luận văn học',
+        title: 'Phương pháp phân tích thơ, truyện & kịch bản văn học Cấp 3',
+        desc: 'Cách liên kết yếu tố thi pháp, hình tượng nhân vật và giọng điệu với tư tưởng tác phẩm.',
+        source: 'Ghi nguồn: SGK Ngữ văn Cấp 3 — NXB Giáo dục Việt Nam'
+      },
+      {
+        id: 'doc-3',
+        grade: 'cap3',
+        gradeLabel: 'Cấp 3 (THPT)',
+        topic: 'chuong-trinh',
+        topicLabel: 'Tài liệu chương trình',
+        title: 'Kỹ năng đọc hiểu văn bản văn học & văn bản thông tin',
+        desc: 'Hệ thống bước trả lời câu hỏi đọc hiểu theo mức độ nhận thức và thực hành tiếng Việt.',
+        source: 'Ghi nguồn: Chương trình & SGK Ngữ văn — NXB Giáo dục Việt Nam'
+      },
+      {
+        id: 'doc-4',
+        grade: 'cap2',
+        gradeLabel: 'Cấp 2 (THCS)',
+        topic: 'chuong-trinh',
+        topicLabel: 'Tài liệu chương trình',
+        title: 'Thực hành tiếng Việt & đọc hiểu thể loại Ngữ văn THCS',
+        desc: 'Ôn tập biện pháp tu từ, thành phần câu, liên kết đoạn văn và đọc hiểu văn bản.',
+        source: 'Ghi nguồn: SGK Ngữ văn THCS — NXB Giáo dục Việt Nam'
+      },
+      {
+        id: 'doc-5',
+        grade: 'cap2',
+        gradeLabel: 'Cấp 2 (THCS)',
+        topic: 'nlxh',
+        topicLabel: 'Nghị luận xã hội',
+        title: 'Hướng dẫn viết bài văn nghị luận về một vấn đề đời sống (Cấp 2)',
+        desc: 'Cách nêu ý kiến rõ ràng, đưa lý lẽ dễ hiểu và dẫn chứng gần gũi với lứa tuổi học sinh.',
+        source: 'Ghi nguồn: Tài liệu dạy và học Ngữ văn THCS — Tham khảo'
+      },
+      {
+        id: 'doc-6',
+        grade: 'cap1',
+        gradeLabel: 'Cấp 1 (Tiểu học)',
+        topic: 'chuong-trinh',
+        topicLabel: 'Tài liệu chương trình',
+        title: 'Luyện đọc, mở rộng vốn từ và viết đoạn văn ngắn Tiểu học',
+        desc: 'Giúp học sinh Cấp 1 đọc lưu loát, hiểu nội dung chính và viết đoạn văn ngắn gọn, đúng ý.',
+        source: 'Ghi nguồn: SGK Tiếng Việt Tiểu học — NXB Giáo dục Việt Nam'
+      }
+    ];
+
+    const CURRICULUM_TABLE_ROWS = [
+      {
+        doc: 'SGK Ngữ văn (Đọc hiểu, Thực hành tiếng Việt & Viết)',
+        grade: 'Cấp 3 · Cấp 2',
+        goal: 'Chuẩn kiến thức thể loại, kỹ năng đọc hiểu, viết nghị luận xã hội và nghị luận văn học.',
+        source: 'Ghi nguồn: Nhà xuất bản Giáo dục Việt Nam (SGK Ngữ văn)'
+      },
+      {
+        doc: 'Tài liệu chuyên đề Nghị luận xã hội & Nghị luận văn học',
+        grade: 'Cấp 3 (Ưu tiên)',
+        goal: 'Rèn cấu trúc lập luận, chiều sâu phân tích và cách trích dẫn tư liệu chuẩn xác.',
+        source: 'Ghi nguồn: Tư liệu tham khảo Ngữ văn phổ thông'
+      },
+      {
+        doc: 'SGK Tiếng Việt Tiểu học & tài liệu rèn kỹ năng đọc – viết',
+        grade: 'Cấp 1',
+        goal: 'Hình thành thói quen đọc hiểu, vốn từ cơ bản và kỹ năng viết đoạn văn ngắn.',
+        source: 'Ghi nguồn: Nhà xuất bản Giáo dục Việt Nam (SGK Tiếng Việt)'
+      }
+    ];
+
+    const AI_STARTER_PROMPTS = [
+      'Gợi ý dàn ý nghị luận xã hội về lòng kiên trì cho học sinh Cấp 3.',
+      'Hướng dẫn cách phân tích biện pháp tu từ trong một đoạn thơ Ngữ văn.',
+      'Cách viết mở bài gián tiếp ngắn gọn, không sáo rỗng là gì?'
+    ];
+
+    const INITIAL_COMMUNITY_POSTS = [
+      {
+        id: 'post-1',
+        author: 'Cô Minh Anh',
+        role: 'Giáo viên',
+        topic: 'Nghị luận văn học',
+        title: 'Bí quyết tránh liệt kê ý rời rạc khi phân tích đoạn văn/thơ',
+        content: 'Khi viết thân bài nghị luận văn học, các em hãy đặt câu hỏi: chi tiết/hình ảnh này giúp người đọc thấy thêm điều gì về nội dung và nghệ thuật của tác phẩm? Luôn chốt lại ý phục vụ luận điểm.',
+        replies: [
+          {
+            author: 'Gia Huy',
+            role: 'Học sinh',
+            text: 'Em thấy cách gắn mỗi chi tiết với luận điểm giúp bài viết liền mạch hơn hẳn ạ.'
+          }
+        ]
+      },
+      {
+        id: 'post-2',
+        author: 'Bảo Ngọc',
+        role: 'Học sinh',
+        topic: 'Nghị luận xã hội',
+        title: 'Mọi người thường chuẩn bị dẫn chứng nghị luận xã hội theo cách nào?',
+        content: 'Mình thường ghi chú theo từng nhóm vấn đề như học tập, sẻ chia, trách nhiệm để khi cần dễ nhớ và chọn đúng dẫn chứng phù hợp.',
+        replies: []
+      }
+    ];
+
+    // =========================================================================
+    // TRẠNG THÁI ỨNG DỤNG & LƯU TRỮ LOCALSTORAGE (TÊN + LƯỢT TRUY CẬP MÁY)
+    // =========================================================================
+    const STORAGE_KEYS = {
+      userName: 'vhkc_khkt_user_name',
+      visits: 'vhkc_khkt_visit_count',
+      grade: 'vhkc_khkt_grade_level',
+      posts: 'vhkc_khkt_community_posts'
+    };
+
+    const state = {
+      userName: 'Bạn đọc Ngữ văn',
+      visits: 1,
+      grade: 'cap3',
+      guideFilter: 'all',
+      posts: [],
+      quiz: {
+        items: [],
+        mcqPick: {},
+        essayText: {},
+        submitted: false,
+        secondsLeft: 300,
+        timerId: null,
+        paused: false
+      }
+    };
+
+    function showNotice(message) {
+      const banner = document.getElementById('noticeBanner');
+      banner.textContent = message;
+      banner.classList.remove('hidden');
+      clearTimeout(showNotice._timer);
+      showNotice._timer = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 2600);
+    }
+
+    function escapeHtml(text) {
+      return String(text || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function initStorageAndProfile() {
+      try {
+        const savedName = localStorage.getItem(STORAGE_KEYS.userName);
+        if (savedName && savedName.trim()) {
+          state.userName = savedName.trim();
+        }
+
+        const savedGrade = localStorage.getItem(STORAGE_KEYS.grade);
+        if (savedGrade && GRADE_META[savedGrade]) {
+          state.grade = savedGrade;
+        }
+
+        const prevVisits = parseInt(localStorage.getItem(STORAGE_KEYS.visits) || '0', 10);
+        state.visits = (Number.isNaN(prevVisits) ? 0 : prevVisits) + 1;
+        localStorage.setItem(STORAGE_KEYS.visits, String(state.visits));
+
+        const savedPosts = localStorage.getItem(STORAGE_KEYS.posts);
+        if (savedPosts) {
+          const parsed = JSON.parse(savedPosts);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            state.posts = parsed;
+          }
+        }
+        if (state.posts.length === 0) {
+          state.posts = JSON.parse(JSON.stringify(INITIAL_COMMUNITY_POSTS));
+          localStorage.setItem(STORAGE_KEYS.posts, JSON.stringify(state.posts));
+        }
+      } catch (err) {
+        state.posts = JSON.parse(JSON.stringify(INITIAL_COMMUNITY_POSTS));
+      }
+
+      syncHeaderUI();
+    }
+
+    function syncHeaderUI() {
+      document.getElementById('currentUserNameText').textContent = state.userName;
+      document.getElementById('visitCounterText').textContent = String(state.visits);
+      document.getElementById('modalVisitCount').textContent = String(state.visits);
+      document.getElementById('accountNameInput').value = state.userName;
+      document.getElementById('gradeLevelSelect').value = state.grade;
+
+      const gInfo = GRADE_META[state.grade] || GRADE_META.cap3;
+      document.getElementById('activeGradeBadge').textContent = `Đang xem: ${gInfo.label}`;
+      document.getElementById('guideSubtitle').textContent = gInfo.tip;
+    }
+
+    // =========================================================================
+    // ĐIỀU HƯỚNG TAB
+    // =========================================================================
+    function switchTab(tabName) {
+      document.querySelectorAll('.nav-tab').forEach((btn) => {
+        btn.setAttribute('aria-selected', btn.dataset.tab === tabName ? 'true' : 'false');
+      });
+      document.querySelectorAll('.tab-section').forEach((sec) => {
+        sec.classList.toggle('hidden', sec.id !== `tab-${tabName}`);
+      });
+    }
+
+    // =========================================================================
+    // MỤC 1: HƯỚNG DẪN LÀM BÀI, BÀI MẪU & TƯ LIỆU
+    // =========================================================================
+    function renderGuidesSection() {
+      const listEl = document.getElementById('guidesList');
+      const items = ESSAY_GUIDES.filter((g) => {
+        if (state.guideFilter === 'all') return true;
+        return g.type === state.guideFilter;
+      });
+
+      // Ưu tiên hiển thị mục khớp cấp học hiện tại lên trước
+      const sorted = [...items].sort((a, b) => {
+        const aMatch = a.grade === state.grade ? 0 : 1;
+        const bMatch = b.grade === state.grade ? 0 : 1;
+        return aMatch - bMatch;
+      });
+
+      listEl.innerHTML = sorted
+        .map(
+          (g) => `
+          <article class="rounded-3xl bg-white border ${
+            g.grade === state.grade ? 'border-rose-200 ring-1 ring-rose-100' : 'border-rose-100'
+          } p-5 space-y-3.5">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-blush text-berryDark">${escapeHtml(g.badge)}</span>
+              ${
+                g.grade === state.grade
+                  ? '<span class="text-[11px] font-bold text-leaf bg-mint px-2.5 py-0.5 rounded-full">Phù hợp cấp học đang chọn</span>'
+                  : ''
+              }
+            </div>
+            <h3 class="font-serif text-lg font-bold text-ink">${escapeHtml(g.title)}</h3>
+            <div class="space-y-1">
+              <p class="text-xs font-bold text-sub">Gợi ý dàn ý:</p>
+              <ul class="list-disc list-inside text-xs sm:text-sm text-ink/90 space-y-1">
+                ${g.outline.map((step) => `<li>${escapeHtml(step)}</li>`).join('')}
+              </ul>
+            </div>
+            <div class="rounded-2xl bg-cream border border-rose-100 p-3.5 space-y-1.5">
+              <p class="text-xs font-bold text-berryDark">${escapeHtml(g.sampleTitle)}</p>
+              <p class="text-xs sm:text-sm text-ink leading-relaxed">${escapeHtml(g.sampleBody)}</p>
+            </div>
+            <p class="text-[11px] text-sub">${escapeHtml(g.source)}</p>
+          </article>
+        `
+        )
+        .join('');
+
+      document.getElementById('quotesList').innerHTML = QUOTES_ITEMS.map(
+        (q) => `
+        <div class="rounded-2xl bg-cream border border-rose-100 p-4 space-y-1.5">
+          <p class="font-serif font-bold text-sm text-ink">${escapeHtml(q.text)}</p>
+          <p class="text-xs text-sub">${escapeHtml(q.note)}</p>
+          <p class="text-[11px] text-berryDark font-medium">${escapeHtml(q.source)}</p>
+        </div>
+      `
+      ).join('');
+    }
+
+    // =========================================================================
+    // MỤC 2: TRỢ LÝ AI (GEMINI) CHỈ CHO PHÉP MÔN NGỮ VĂN
+    // =========================================================================
+    const LIT_KEYWORDS = [
+      'ngữ văn', 'văn', 'nghị luận', 'đọc hiểu', 'tác phẩm', 'thơ', 'truyện', 'ký',
+      'tu từ', 'ẩn dụ', 'hoán dụ', 'nhân hóa', 'so sánh', 'điệp ngữ', 'dàn ý', 'mở bài',
+      'thân bài', 'kết bài', 'luận điểm', 'dẫn chứng', 'tiếng việt', 'nhân vật', 'cảm thụ',
+      'đoạn văn', 'tả cảnh', 'kể chuyện', 'tập làm văn'
+    ];
+    const NON_LIT_KEYWORDS = [
+      'toán', 'phương trình', 'đạo hàm', 'hình học', 'lý', 'vật lý', 'hóa', 'hóa học',
+      'sinh học', 'lịch sử', 'địa lý', 'tiếng anh', 'code', 'lập trình', 'python', 'javascript',
+      'bóng đá', 'thể thao', 'nấu ăn', 'chứng khoán'
+    ];
+
+    function respondLiteratureOnly(rawQuestion) {
+      const q = rawQuestion.toLowerCase().trim();
+      const gradeText = (GRADE_META[state.grade] || GRADE_META.cap3).short;
+      const hasLit = LIT_KEYWORDS.some((kw) => q.includes(kw));
+      const hasNonLit = NON_LIT_KEYWORDS.some((kw) => q.includes(kw));
+
+      if (!hasLit || (hasNonLit && !hasLit)) {
+        return `Trợ lý AI này chỉ được phép hướng dẫn và trao đổi về môn Ngữ văn (${gradeText}). Câu hỏi của bạn nằm ngoài phạm vi môn Ngữ văn nên mình chưa thể hỗ trợ. Hãy hỏi mình về cách làm văn, đọc hiểu, biện pháp tu từ hoặc tác phẩm Ngữ văn nhé!`;
+      }
+
+      if (q.includes('nghị luận xã hội') || q.includes('dàn ý') || q.includes('kiên trì')) {
+        return `Với ${gradeText}, dàn ý Nghị luận xã hội nên gồm: (1) Nêu vấn đề; (2) Giải thích ngắn gọn ý trọng tâm; (3) Phân tích biểu hiện, ý nghĩa, phản đề hợp lý; (4) Chọn dẫn chứng thuyết phục và rút ra bài học hành động cho bản thân.`;
+      }
+      if (q.includes('tu từ') || q.includes('ẩn dụ') || q.includes('hoán dụ') || q.includes('nhân hóa')) {
+        return `Khi làm câu hỏi về biện pháp tu từ trong Ngữ văn (${gradeText}), bạn hãy: gọi đúng tên biện pháp, chỉ ra từ ngữ/hình ảnh tiêu biểu và nêu tác dụng làm tăng sức gợi hình, gợi cảm cũng như làm nổi bật ý nghĩa của câu/đoạn.`;
+      }
+      if (q.includes('mở bài')) {
+        return `Để mở bài Ngữ văn (${gradeText}) tự nhiên, bạn nên giới thiệu đúng trọng tâm đề bài trong 2–4 câu, tránh lan man quá dài. Bạn có thể mở bài trực tiếp hoặc đi từ một ý tưởng/nhận định gần gũi với chủ đề.`;
+      }
+      return `Về câu hỏi môn Ngữ văn (${gradeText}) này, bạn hãy xác định rõ yêu cầu chính của đề, tìm các chi tiết/từ ngữ cốt lõi trong văn bản và triển khai từng luận điểm rõ ràng. Bạn muốn mình gợi ý thêm dàn ý hay cách diễn đạt đoạn nào?`;
+    }
+
+    function appendAiBubble(sender, text) {
+      const box = document.getElementById('aiChatBox');
+      const isUser = sender === 'user';
+      const wrapper = document.createElement('div');
+      wrapper.className = `flex ${isUser ? 'justify-end' : 'justify-start'}`;
+
+      const bubble = document.createElement('div');
+      bubble.className = isUser
+        ? 'max-w-[82%] rounded-2xl bg-berry text-white px-3.5 py-2.5 text-xs sm:text-sm'
+        : 'max-w-[85%] rounded-2xl bg-white border border-rose-100 text-ink px-3.5 py-2.5 text-xs sm:text-sm leading-relaxed';
+      bubble.textContent = text;
+
+      wrapper.appendChild(bubble);
+      box.appendChild(wrapper);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function initAiSection() {
+      const promptBox = document.getElementById('aiSamplePrompts');
+      promptBox.innerHTML = AI_STARTER_PROMPTS.map(
+        (p) => `
+        <button type="button" data-q="${escapeHtml(p)}" class="ai-prompt-btn w-full text-left text-xs px-3 py-2 rounded-xl bg-cream hover:bg-rose-50 border border-rose-100 text-ink transition cursor-pointer">
+          ${escapeHtml(p)}
+        </button>
+      `
+      ).join('');
+
+      document.querySelectorAll('.ai-prompt-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.getElementById('aiInput').value = btn.dataset.q || '';
+          document.getElementById('aiInput').focus();
+        });
+      });
+
+      resetAiMessages();
+    }
+
+    function resetAiMessages() {
+      document.getElementById('aiChatBox').innerHTML = '';
+      appendAiBubble(
+        'bot',
+        'Chào bạn! Mình là trợ lý AI chuyên biệt cho môn Ngữ văn. Mình chỉ trả lời các câu hỏi liên quan đến môn Ngữ văn. Bạn cần hỗ trợ gì nào?'
+      );
+    }
+
+    // =========================================================================
+    // MỤC 3: TỰ TẠO BÀI KIỂM TRA TỪ TÀI LIỆU & TÍNH THỜI GIAN
+    // =========================================================================
+    const SAMPLE_LITERATURE_PASSAGE =
+      'Quê hương là chùm khế ngọt\nCho con trèo hái mỗi ngày\nQuê hương là đường đi học\nCon về rợp bướm vàng bay.\nNhững hình ảnh thân thương, bình dị ấy gợi nhắc tình yêu quê hương sâu nặng và niềm vui trong sáng của tuổi thơ.';
+
+    function buildQuizFromPassage(passage, count, style) {
+      const excerpt = passage.length > 90 ? `${passage.slice(0, 90).trim()}...` : passage;
+      const bank = [
+        {
+          kind: 'mcq',
+          q: 'Nội dung của tài liệu Ngữ văn bạn đưa vào tập trung vào khía cạnh nào?',
+          opts: [
+            'Bộc lộ hình ảnh, cảm xúc hoặc thông điệp thuộc nội dung tài liệu Ngữ văn đã cho',
+            'Tính giá trị biểu thức đại số và chứng minh định lý hình học',
+            'Liệt kê bảng tuần hoàn các nguyên tố hóa học',
+            'Viết thuật toán sắp xếp trong lập trình'
+          ],
+          ans: 0,
+          explain: 'Câu hỏi bám sát nội dung và ý nghĩa của đoạn tài liệu Ngữ văn đã nhập.'
+        },
+        {
+          kind: 'essay',
+          q: `Dựa vào tài liệu “${excerpt}”, em hãy chỉ ra một hình ảnh hoặc ý chính nổi bật và nêu tác dụng/ý nghĩa của chi tiết đó.`,
+          guideAns: 'Gợi ý đáp án: Nêu rõ hình ảnh hoặc ý chính có trong ngữ liệu, sau đó giải thích cảm xúc hoặc ý nghĩa mà chi tiết đó đem lại.'
+        },
+        {
+          kind: 'mcq',
+          q: 'Khi làm bài kiểm tra đọc hiểu dựa trên ngữ liệu Ngữ văn, phương pháp đúng là gì?',
+          opts: [
+            'Đọc kỹ ngữ liệu, bám sát câu chữ và trả lời đúng trọng tâm từng câu hỏi',
+            'Chọn ngẫu nhiên không đọc ngữ liệu',
+            'Viết lan man sang chủ đề không có trong bài',
+            'Đổi câu hỏi sang môn học khác'
+          ],
+          ans: 0,
+          explain: 'Đọc hiểu Ngữ văn cần dựa trên ngữ liệu được cung cấp và diễn đạt rõ ràng, đúng trọng tâm.'
+        },
+        {
+          kind: 'essay',
+          q: 'Viết một đoạn văn ngắn (khoảng 3–5 câu) nêu cảm nhận hoặc bài học của em từ tài liệu trên.',
+          guideAns: 'Gợi ý đáp án: Viết câu hoàn chỉnh, mạch lạc, thể hiện cảm nhận hoặc bài học gắn với nội dung đoạn văn/thơ.'
+        },
+        {
+          kind: 'mcq',
+          q: 'Yếu tố nào giúp câu trả lời tự luận Ngữ văn thuyết phục hơn?',
+          opts: [
+            'Có dẫn chứng/chi tiết từ tài liệu và lập luận, giải thích rõ ràng',
+            'Viết dài dòng nhưng thiếu ý trọng tâm',
+            'Bỏ qua dấu câu, viết cẩu thả',
+            'Trả lời lạc đề'
+          ],
+          ans: 0,
+          explain: 'Dẫn chứng gắn với lời giải thích mạch lạc giúp bài làm thuyết phục hơn.'
+        }
+      ];
+
+      let filteredBank = bank;
+      if (style === 'mcq') filteredBank = bank.filter((item) => item.kind === 'mcq');
+      if (style === 'essay') filteredBank = bank.filter((item) => item.kind === 'essay');
+
+      const questions = [];
+      for (let i = 0; i < count; i++) {
+        const base = filteredBank[i % filteredBank.length];
+        questions.push({ ...base, id: `q-${i + 1}`, index: i + 1 });
+      }
+      return questions;
+    }
+
+    function formatTimeMMSS(totalSeconds) {
+      const safe = Math.max(0, totalSeconds);
+      const mins = String(Math.floor(safe / 60)).padStart(2, '0');
+      const secs = String(safe % 60).padStart(2, '0');
+      return `${mins}:${secs}`;
+    }
+
+    function startQuizTimer() {
+      clearInterval(state.quiz.timerId);
+      state.quiz.paused = false;
+      document.getElementById('pauseQuizBtn').textContent = 'Tạm dừng';
+      document.getElementById('quizClockText').textContent = formatTimeMMSS(state.quiz.secondsLeft);
+
+      state.quiz.timerId = setInterval(() => {
+        if (state.quiz.paused || state.quiz.submitted) return;
+        state.quiz.secondsLeft -= 1;
+        document.getElementById('quizClockText').textContent = formatTimeMMSS(state.quiz.secondsLeft);
+
+        if (state.quiz.secondsLeft <= 0) {
+          clearInterval(state.quiz.timerId);
+          state.quiz.secondsLeft = 0;
+          document.getElementById('quizClockText').textContent = '00:00';
+          submitQuizAttempt(true);
+        }
+      }, 1000);
+    }
+
+    function renderQuizWorkspace() {
+      const area = document.getElementById('quizArea');
+      const { items, mcqPick, essayText, submitted } = state.quiz;
+      if (!items.length) return;
+
+      let correctMcq = 0;
+      let totalMcq = 0;
+
+      const cardsHtml = items
+        .map((it) => {
+          if (it.kind === 'mcq') {
+            totalMcq += 1;
+            const chosen = mcqPick[it.id];
+            if (submitted && chosen === it.ans) correctMcq += 1;
+
+            return `
+              <div class="rounded-2xl bg-cream border border-rose-100 p-4 space-y-2">
+                <p class="text-xs font-bold text-berry">Câu ${it.index} · Trắc nghiệm</p>
+                <p class="text-xs sm:text-sm font-bold text-ink">${escapeHtml(it.q)}</p>
+                <div class="space-y-1.5">
+                  ${it.opts
+                    .map((opt, idx) => {
+                      const checked = chosen === idx ? 'checked' : '';
+                      const disabled = submitted ? 'disabled' : '';
+                      let boxStyle = 'bg-white border-rose-100';
+                      if (submitted) {
+                        if (idx === it.ans) boxStyle = 'bg-mint border-emerald-300 font-semibold';
+                        else if (chosen === idx) boxStyle = 'bg-rose-100 border-rose-300';
+                      }
+                      return `
+                        <label class="flex items-start gap-2 p-2 rounded-xl border ${boxStyle} text-xs sm:text-sm cursor-pointer">
+                          <input type="radio" name="${it.id}" value="${idx}" data-qid="${it.id}" ${checked} ${disabled} class="quiz-mcq-input mt-0.5 accent-berry" />
+                          <span>${escapeHtml(opt)}</span>
+                        </label>
+                      `;
+                    })
+                    .join('')}
+                </div>
+                ${
+                  submitted
+                    ? `<p class="text-xs text-leaf bg-white p-2 rounded-xl border border-emerald-200">${escapeHtml(it.explain)}</p>`
+                    : ''
+                }
+              </div>
+            `;
+          }
+
+          return `
+            <div class="rounded-2xl bg-cream border border-rose-100 p-4 space-y-2">
+              <p class="text-xs font-bold text-plum">Câu ${it.index} · Tự luận &amp; cảm thụ</p>
+              <p class="text-xs sm:text-sm font-bold text-ink">${escapeHtml(it.q)}</p>
+              <textarea
+                rows="3"
+                data-qid="${it.id}"
+                ${submitted ? 'disabled' : ''}
+                placeholder="Nhập câu trả lời của bạn..."
+                class="quiz-essay-input w-full p-2.5 rounded-xl border border-rose-200 bg-white text-xs sm:text-sm"
+              >${escapeHtml(essayText[it.id] || '')}</textarea>
+              ${
+                submitted
+                  ? `<p class="text-xs text-plum bg-lavender/70 p-2 rounded-xl">${escapeHtml(it.guideAns)}</p>`
+                  : ''
+              }
+            </div>
+          `;
+        })
+        .join('');
+
+      const summaryHtml = submitted
+        ? `
+          <div class="rounded-2xl bg-mint border border-emerald-200 p-3.5 text-xs sm:text-sm text-leaf font-semibold">
+            Đã hoàn thành bài! ${totalMcq > 0 ? `Số câu trắc nghiệm đúng: <strong>${correctMcq}/${totalMcq}</strong>. ` : ''}Bạn có thể đối chiếu gợi ý bên dưới từng câu.
+          </div>
+        `
+        : '';
+
+      area.innerHTML = `
+        ${summaryHtml}
+        <div class="space-y-3 max-h-[420px] overflow-y-auto pr-1 scroll-box">${cardsHtml}</div>
+        <button
+          type="button"
+          id="submitQuizBtn"
+          ${submitted ? 'disabled' : ''}
+          class="px-5 py-2.5 rounded-2xl ${
+            submitted ? 'bg-slate-300 text-slate-600 cursor-not-allowed' : 'bg-berry hover:bg-berryDark text-white cursor-pointer'
+          } text-xs sm:text-sm font-bold transition"
+        >
+          ${submitted ? 'Đã nộp bài' : 'Nộp bài kiểm tra'}
+        </button>
+      `;
+
+      document.querySelectorAll('.quiz-mcq-input').forEach((radio) => {
+        radio.addEventListener('change', (e) => {
+          state.quiz.mcqPick[e.target.dataset.qid] = parseInt(e.target.value, 10);
+        });
+      });
+
+      document.querySelectorAll('.quiz-essay-input').forEach((areaEl) => {
+        areaEl.addEventListener('input', (e) => {
+          state.quiz.essayText[e.target.dataset.qid] = e.target.value;
+        });
+      });
+
+      const submitBtn = document.getElementById('submitQuizBtn');
+      if (submitBtn && !submitted) {
+        submitBtn.addEventListener('click', () => submitQuizAttempt(false));
+      }
+    }
+
+    function submitQuizAttempt(isAuto) {
+      if (state.quiz.submitted) return;
+      state.quiz.submitted = true;
+      clearInterval(state.quiz.timerId);
+      document.getElementById('quizMetaInfo').textContent = isAuto
+        ? 'Đã hết thời gian — bài kiểm tra tự động nộp.'
+        : 'Bài kiểm tra đã được nộp và chấm gợi ý.';
+      renderQuizWorkspace();
+      showNotice(isAuto ? 'Đã hết giờ làm bài!' : 'Đã nộp bài kiểm tra Ngữ văn!');
+    }
+
+    // =========================================================================
+    // MỤC 4: KHO TÀI LIỆU & BẢNG GHI NGUỒN CHƯƠNG TRÌNH
+    // =========================================================================
+    function renderLibrarySection() {
+      const keyword = (document.getElementById('libSearchInput').value || '').trim().toLowerCase();
+      const gradeFilter = document.getElementById('libGradeSelect').value;
+      const topicFilter = document.getElementById('libCategorySelect').value;
+
+      const filtered = LIBRARY_DOCS.filter((doc) => {
+        const matchGrade = gradeFilter === 'all' || doc.grade === gradeFilter;
+        const matchTopic = topicFilter === 'all' || doc.topic === topicFilter;
+        const matchText =
+          !keyword ||
+          doc.title.toLowerCase().includes(keyword) ||
+          doc.desc.toLowerCase().includes(keyword) ||
+          doc.source.toLowerCase().includes(keyword);
+        return matchGrade && matchTopic && matchText;
+      });
+
+      // Ưu tiên tài liệu thuộc cấp học đang chọn (mặc định Cấp 3)
+      const ordered = [...filtered].sort((a, b) => {
+        const aScore = a.grade === state.grade ? 0 : 1;
+        const bScore = b.grade === state.grade ? 0 : 1;
+        return aScore - bScore;
+      });
+
+      const grid = document.getElementById('libCardsGrid');
+      if (!ordered.length) {
+        grid.innerHTML = `<div class="col-span-full rounded-2xl bg-white border border-rose-100 p-6 text-center text-xs sm:text-sm text-sub">Không tìm thấy tài liệu phù hợp với từ khóa hoặc bộ lọc.</div>`;
+      } else {
+        grid.innerHTML = ordered
+          .map(
+            (doc) => `
+            <article class="rounded-3xl bg-white border border-rose-100 p-5 flex flex-col justify-between gap-3">
+              <div class="space-y-2">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-lavender text-plum">${escapeHtml(doc.gradeLabel)}</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blush text-berryDark">${escapeHtml(doc.topicLabel)}</span>
+                </div>
+                <h3 class="font-serif font-bold text-base text-ink">${escapeHtml(doc.title)}</h3>
+                <p class="text-xs sm:text-sm text-sub">${escapeHtml(doc.desc)}</p>
+              </div>
+              <p class="text-[11px] text-berryDark font-medium pt-2 border-t border-rose-50">${escapeHtml(doc.source)}</p>
+            </article>
+          `
+          )
+          .join('');
+      }
+
+      document.getElementById('curriculumTableBody').innerHTML = CURRICULUM_TABLE_ROWS.map(
+        (row) => `
+        <tr>
+          <td class="py-3 px-3 font-semibold text-ink">${escapeHtml(row.doc)}</td>
+          <td class="py-3 px-3 text-sub whitespace-nowrap">${escapeHtml(row.grade)}</td>
+          <td class="py-3 px-3 text-sub">${escapeHtml(row.goal)}</td>
+          <td class="py-3 px-3 text-berryDark font-medium">${escapeHtml(row.source)}</td>
+        </tr>
+      `
+      ).join('');
+    }
+
+    // =========================================================================
+    // MỤC 5: GÓC TRAO ĐỔI VỚI MỌI NGƯỜI (GIÁO VIÊN & HỌC SINH)
+    // =========================================================================
+    function persistCommunityPosts() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.posts, JSON.stringify(state.posts));
+      } catch (err) {}
+    }
+
+    function renderCommunitySection() {
+      const roleFilter = document.getElementById('commRoleFilter').value;
+      const topicFilter = document.getElementById('commTopicFilter').value;
+      const feed = document.getElementById('commFeedList');
+
+      const posts = state.posts.filter((p) => {
+        const okRole = roleFilter === 'all' || p.role === roleFilter;
+        const okTopic = topicFilter === 'all' || p.topic === topicFilter;
+        return okRole && okTopic;
+      });
+
+      if (!posts.length) {
+        feed.innerHTML = `<div class="rounded-3xl bg-white border border-rose-100 p-6 text-center text-xs sm:text-sm text-sub">Chưa có bài trao đổi nào trong bộ lọc này.</div>`;
+        return;
+      }
+
+      feed.innerHTML = posts
+        .map(
+          (post) => `
+          <article class="rounded-3xl bg-white border border-rose-100 p-5 space-y-3">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${
+                  post.role === 'Giáo viên' ? 'bg-lavender text-plum' : 'bg-blush text-berryDark'
+                }">${escapeHtml(post.role)}</span>
+                <span class="text-sm font-bold text-ink">${escapeHtml(post.author)}</span>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-mint text-leaf">${escapeHtml(post.topic || 'Đọc hiểu & Viết')}</span>
+            </div>
+            <h3 class="font-serif text-base sm:text-lg font-bold text-ink">${escapeHtml(post.title)}</h3>
+            <p class="text-xs sm:text-sm text-sub leading-relaxed">${escapeHtml(post.content)}</p>
+
+            <div class="pt-2 border-t border-rose-50 space-y-2">
+              ${(post.replies || [])
+                .map(
+                  (rep) => `
+                  <div class="rounded-xl bg-cream px-3 py-2 text-xs">
+                    <strong class="text-ink">${escapeHtml(rep.author)}</strong>
+                    <span class="text-sub"> (${escapeHtml(rep.role)}): </span>
+                    <span class="text-ink/90">${escapeHtml(rep.text)}</span>
+                  </div>
+                `
+                )
+                .join('')}
+
+              <form class="comm-reply-form flex gap-2 pt-1" data-postid="${escapeHtml(post.id)}">
+                <input
+                  type="text"
+                  placeholder="Viết phản hồi trao đổi..."
+                  class="comm-reply-input flex-1 px-3 py-1.5 rounded-xl border border-rose-200 text-xs sm:text-sm"
+                  required
+                />
+                <button type="submit" class="px-3.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-berryDark text-xs font-bold border border-rose-200 cursor-pointer shrink-0">
+                  Trả lời
+                </button>
+              </form>
+            </div>
+          </article>
+        `
+        )
+        .join('');
+
+      document.querySelectorAll('.comm-reply-form').forEach((form) => {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const input = form.querySelector('.comm-reply-input');
+          const replyText = (input.value || '').trim();
+          if (!replyText) return;
+          const target = state.posts.find((p) => p.id === form.dataset.postid);
+          if (target) {
+            target.replies = target.replies || [];
+            target.replies.push({ author: state.userName, role: 'Thành viên', text: replyText });
+            persistCommunityPosts();
+            input.value = '';
+            renderCommunitySection();
+            showNotice('Đã gửi phản hồi trao đổi!');
+          }
+        });
+      });
+    }
+
+    // =========================================================================
+    // ĐĂNG KÝ SỰ KIỆN & KHỞI CHẠY
+    // =========================================================================
+    function bindEvents() {
+      document.querySelectorAll('.nav-tab').forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      document.getElementById('gradeLevelSelect').addEventListener('change', (e) => {
+        const nextGrade = e.target.value;
+        if (!GRADE_META[nextGrade]) return;
+        state.grade = nextGrade;
+        try {
+          localStorage.setItem(STORAGE_KEYS.grade, nextGrade);
+        } catch (err) {}
+        syncHeaderUI();
+        renderGuidesSection();
+        renderLibrarySection();
+        showNotice(`Đã chuyển sang ${GRADE_META[nextGrade].label}.`);
+      });
+
+      document.querySelectorAll('.gfilter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.guideFilter = btn.dataset.gfilter;
+          document.querySelectorAll('.gfilter-btn').forEach((b) => {
+            const active = b.dataset.gfilter === state.guideFilter;
+            b.className = active
+              ? 'gfilter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-ink text-white cursor-pointer'
+              : 'gfilter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-sub border border-rose-100 cursor-pointer';
+          });
+          renderGuidesSection();
+        });
+      });
+
+      // Đổi tên hiển thị trên máy/tài khoản
+      const modal = document.getElementById('accountModal');
+      document.getElementById('openAccountBoxBtn').addEventListener('click', () => {
+        syncHeaderUI();
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      });
+      document.getElementById('closeAccountModalBtn').addEventListener('click', () => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      });
+      document.getElementById('accountNameForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nextName = (document.getElementById('accountNameInput').value || '').trim();
+        if (!nextName) return;
+        state.userName = nextName;
+        try {
+          localStorage.setItem(STORAGE_KEYS.userName, nextName);
+        } catch (err) {}
+        syncHeaderUI();
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        showNotice(`Đã lưu tên "${nextName}" trên máy này!`);
+      });
+
+      // Chat AI Ngữ văn
+      document.getElementById('aiForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('aiInput');
+        const q = (input.value || '').trim();
+        if (!q) return;
+        appendAiBubble('user', q);
+        input.value = '';
+        appendAiBubble('bot', respondLiteratureOnly(q));
+      });
+      document.getElementById('resetAiBtn').addEventListener('click', () => {
+        resetAiMessages();
+        showNotice('Đã làm mới đoạn trao đổi AI Ngữ văn.');
+      });
+
+      // Tạo bài kiểm tra & đếm giờ
+      document.getElementById('loadSampleTextBtn').addEventListener('click', () => {
+        document.getElementById('quizSourceText').value = SAMPLE_LITERATURE_PASSAGE;
+        showNotice('Đã chèn ngữ liệu Ngữ văn mẫu!');
+      });
+
+      document.getElementById('createQuizBtn').addEventListener('click', () => {
+        const passage = (document.getElementById('quizSourceText').value || '').trim();
+        if (!passage) {
+          showNotice('Vui lòng nhập tài liệu Ngữ văn trước khi tạo đề!');
+          return;
+        }
+        const count = parseInt(document.getElementById('quizQuestionCount').value, 10) || 4;
+        const style = document.getElementById('quizFormat').value;
+        const minutes = Math.max(1, Math.min(120, parseInt(document.getElementById('quizCustomMinutes').value, 10) || 5));
+
+        state.quiz = {
+          items: buildQuizFromPassage(passage, count, style),
+          mcqPick: {},
+          essayText: {},
+          submitted: false,
+          secondsLeft: minutes * 60,
+          timerId: null,
+          paused: false
+        };
+
+        document.getElementById('quizMetaInfo').textContent = `Đề ${count} câu · Thời gian ${minutes} phút`;
+        renderQuizWorkspace();
+        startQuizTimer();
+        showNotice(`Đã tạo đề kiểm tra (${minutes} phút) và bắt đầu tính giờ!`);
+      });
+
+      document.getElementById('pauseQuizBtn').addEventListener('click', () => {
+        if (!state.quiz.items.length || state.quiz.submitted) return;
+        state.quiz.paused = !state.quiz.paused;
+        document.getElementById('pauseQuizBtn').textContent = state.quiz.paused ? 'Tiếp tục' : 'Tạm dừng';
+        showNotice(state.quiz.paused ? 'Đã tạm dừng đồng hồ đếm giờ.' : 'Đã tiếp tục tính giờ.');
+      });
+
+      // Kho tài liệu
+      document.getElementById('libSearchInput').addEventListener('input', renderLibrarySection);
+      document.getElementById('libGradeSelect').addEventListener('change', renderLibrarySection);
+      document.getElementById('libCategorySelect').addEventListener('change', renderLibrarySection);
+
+      // Góc trao đổi cộng đồng
+      document.getElementById('commRoleFilter').addEventListener('change', renderCommunitySection);
+      document.getElementById('commTopicFilter').addEventListener('change', renderCommunitySection);
+      document.getElementById('commPostForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const role = document.getElementById('commRoleSelect').value;
+        const topic = document.getElementById('commTopicSelect').value;
+        const title = (document.getElementById('commTitleInput').value || '').trim();
+        const content = (document.getElementById('commBodyInput').value || '').trim();
+        if (!title || !content) return;
+
+        state.posts.unshift({
+          id: `post-${Date.now()}`,
+          author: state.userName,
+          role,
+          topic,
+          title,
+          content,
+          replies: []
+        });
+        persistCommunityPosts();
+        document.getElementById('commTitleInput').value = '';
+        document.getElementById('commBodyInput').value = '';
+        renderCommunitySection();
+        showNotice('Đã đăng bài trao đổi lên bảng thảo luận!');
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initStorageAndProfile();
+      bindEvents();
+      renderGuidesSection();
+      initAiSection();
+      renderLibrarySection();
+      renderCommunitySection();
+    });
+  </script>
+</body>
+</html>
